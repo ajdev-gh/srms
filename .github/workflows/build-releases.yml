@@ -19,7 +19,7 @@ jobs:
             artifact_name: srms-linux-x64
             binary_name: srms
             output_file: srms-linux-x64
-          - os: macos-14
+          - os: macos-15
             artifact_name: srms-macos-arm64
             binary_name: srms
             output_file: srms-macos-arm64
