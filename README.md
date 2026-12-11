@@ -21,7 +21,7 @@ Standalone binaries for Linux, macOS, and Windows are available on the [GitHub R
 ### Clone the Repository
 
 ```bash
-git clone [https://github.com/ajdev-gh/srms.git](https://github.com/ajdev-gh/srms.git)
+git clone https://github.com/ajdev-gh/srms.git
 cd srms
 ```
 
