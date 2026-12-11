@@ -1,55 +1,58 @@
 # Student Record Management System (SRMS)
 
-A multi-file Python 3 desktop GUI application for managing student records (Create, Read, Update, Delete, and Search) backed by JSON.
-
-## Persistent Storage Locations
-
-SRMS stores `students.json` automatically in each OS's standard user data directory via `platformdirs`:
-
-- **Linux:** `~/.local/share/SRMS/students.json`
-- **macOS:** `~/Library/Application Support/SRMS/students.json`
-- **Windows:** `%APPDATA%\SRMS\students.json`
+A lightweight desktop GUI application built with Python and Tkinter for managing student records (Create, Read, Update, Delete, and Search) with local JSON storage.
 
 ---
 
-## Local Testing (Interpreted with System Python)
+## 1. Download & Run Prebuilt Executables
 
-### Using Nix Flake `devShell`
+Standalone binaries for Linux, macOS, and Windows are available on the [GitHub Releases](https://github.com/ajdev-gh/srms/releases) page—no Python installation required.
 
+| Platform | Binary | Run Command |
+| :--- | :--- | :--- |
+| **Linux (x64)** | `srms-linux-x64` | `chmod +x srms-linux-x64 && ./srms-linux-x64` |
+| **macOS (Apple Silicon)** | `srms-macos-arm64` | `chmod +x srms-macos-arm64 && ./srms-macos-arm64` |
+| **Windows (x64)** | `srms-windows-x64.exe` | Double-click `srms-windows-x64.exe` |
+
+---
+
+## 2. Build & Run from Source
+
+### Clone the Repository
+
+```bash
+git clone [https://github.com/ajdev-gh/srms.git](https://github.com/ajdev-gh/srms.git)
+cd srms
+```
+
+### Option A: Using Nix
+
+**Run directly in a development shell:**
 ```bash
 nix develop
 python -m src
 ```
 
-### Using Standard Python + Virtual Environment
+**Compile a standalone binary:**
+```bash
+nix build
+./result/bin/srms
+```
 
+### Option B: Using Standard Python (3.11+)
+
+**Set up a virtual environment and run:**
 ```bash
 python3 -m venv .venv
-source .venv/bin/activate   # On Windows PowerShell: .venv\Scripts\Activate.ps1
+source .venv/bin/activate   # Windows PowerShell: .venv\Scripts\Activate.ps1
 pip install -e .
 python -m src
 ```
 
----
-
-## Compiling Standalone Executables (No System Python Required)
-
-### Single-Line Compilation via Nix (`nix build`)
-
-```bash
-nix build
-```
-
-The standalone executable will be available at `./result/bin/srms`.
-
-### Manual Compilation via PyInstaller
-
+**Compile a standalone binary with PyInstaller:**
 ```bash
 pip install -e . pyinstaller
 pyinstaller --noconfirm --onefile --windowed --name srms --paths . src/__main__.py
 ```
 
-- **Linux / macOS output:** `dist/srms`
-- **Windows output:** `dist\srms.exe`
-
-Both the Nix-built binary and the PyInstaller binary bundle the Python runtime, `tkinter`, and `platformdirs` into a self-contained executable that runs on target machines without Python installed.
+The compiled executable will be generated at `dist/srms` (Linux/macOS) or `dist\srms.exe` (Windows).
